@@ -1,0 +1,332 @@
+@use '../../styles/variables' as *;
+
+.main {
+  min-height: 100vh;
+  background: $gray-50;
+}
+
+// ===== HERO =====
+.hero {
+  background: linear-gradient(135deg, #1e3a8a, #312e81);
+  padding: 48px 0;
+}
+
+.heroContainer {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 32px;
+  align-items: center;
+
+  @media (max-width: $tablet) {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}
+
+.avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 48px;
+  font-weight: 700;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+
+  @media (max-width: $tablet) {
+    margin: 0 auto;
+  }
+}
+
+.heroInfo {
+  color: white;
+}
+
+.nameBadge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+
+  h1 {
+    font-size: 32px;
+    font-weight: 800;
+
+    @media (max-width: $tablet) { font-size: 24px; }
+  }
+}
+
+.availableBadge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  background: rgba(34, 197, 94, 0.2);
+  color: #4ade80;
+  border-radius: $radius-full;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.specialty {
+  font-size: 18px;
+  color: #93c5fd;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.qualification {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #bfdbfe;
+  margin-bottom: 20px;
+}
+
+.quickStats {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+
+  @media (max-width: $tablet) {
+    justify-content: center;
+  }
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #e0e7ff;
+  font-weight: 500;
+}
+
+// ===== FEE CARD =====
+.heroAction {
+  @media (max-width: $tablet) {
+    width: 100%;
+  }
+}
+
+.feeCard {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: $radius-xl;
+  padding: 24px;
+  text-align: center;
+  min-width: 200px;
+
+  @media (max-width: $tablet) {
+    min-width: unset;
+  }
+}
+
+.feeLabel {
+  font-size: 12px;
+  color: #bfdbfe;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+.feeAmount {
+  font-size: 32px;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 16px;
+}
+
+// ===== CONTENT =====
+.content {
+  padding: 40px 0 80px;
+}
+
+.contentContainer {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+
+  @media (max-width: $laptop) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ===== LEFT COLUMN =====
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contactCard,
+.specsCard {
+  background: $white;
+  border-radius: $radius-xl;
+  padding: 24px;
+  border: 1px solid $gray-100;
+  box-shadow: $shadow-sm;
+
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: $gray-800;
+    margin-bottom: 20px;
+  }
+}
+
+.contactItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+
+  small {
+    display: block;
+    font-size: 11px;
+    color: $gray-400;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  p {
+    font-size: 14px;
+    font-weight: 500;
+    color: $gray-700;
+  }
+}
+
+.contactIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.specTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.specTag {
+  padding: 6px 14px;
+  background: $primary-bg;
+  color: $primary;
+  border-radius: $radius-full;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+// ===== RIGHT COLUMN =====
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  background: $white;
+  border-radius: $radius-lg;
+  padding: 6px;
+  border: 1px solid $gray-100;
+  box-shadow: $shadow-sm;
+}
+
+.tab {
+  flex: 1;
+  padding: 10px 20px;
+  border-radius: $radius-md;
+  font-size: 14px;
+  font-weight: 600;
+  color: $gray-500;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover {
+    color: $primary;
+    background: $primary-bg;
+  }
+}
+
+.tabActive {
+  background: $primary !important;
+  color: white !important;
+  box-shadow: 0 4px 12px rgba($primary, 0.3);
+}
+
+.tabContent {
+  background: $white;
+  border-radius: $radius-xl;
+  padding: 28px;
+  border: 1px solid $gray-100;
+  box-shadow: $shadow-sm;
+}
+
+// ===== ABOUT =====
+.aboutContent {
+  h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: $gray-800;
+    margin-bottom: 12px;
+  }
+
+  p {
+    font-size: 15px;
+    color: $gray-600;
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+
+  @media (max-width: $mobile) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.statsCard {
+  text-align: center;
+  padding: 20px;
+  background: $gray-50;
+  border-radius: $radius-lg;
+  border: 1px solid $gray-100;
+
+  h4 {
+    font-size: 22px;
+    font-weight: 800;
+    color: $primary;
+    margin-bottom: 4px;
+  }
+
+  p {
+    font-size: 13px;
+    color: $gray-500;
+    margin: 0;
+  }
+}
