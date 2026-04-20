@@ -3,7 +3,6 @@
 import { useState, useEffect } from 'react'
 import { checkUsernameAvailability, checkPhoneAvailability } from '@/lib/auth/auth-helpers'
 
-// Feature #4: Real-time username verification
 export function useUsernameValidation(username: string, debounceMs: number = 500) {
   const [isAvailable, setIsAvailable] = useState<boolean | null>(null)
   const [isChecking, setIsChecking] = useState(false)
@@ -27,7 +26,6 @@ export function useUsernameValidation(username: string, debounceMs: number = 500
   return { isAvailable, isChecking }
 }
 
-// Feature #5: Real-time phone validation
 export function usePhoneValidation(phone: string, debounceMs: number = 500) {
   const [isAvailable, setIsAvailable] = useState<boolean | null>(null)
   const [isChecking, setIsChecking] = useState(false)

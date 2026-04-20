@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { supabase } from '@/lib/supabase/client'
+import { createClient } from '@/lib/supabase/client'
 import { Input } from '@/components/ui/Input'
 import { Button } from '@/components/ui/Button'
 import toast from 'react-hot-toast'
@@ -10,6 +10,7 @@ import { Mail, Lock } from 'lucide-react'
 
 export default function LoginForm() {
   const router = useRouter()
+  const supabase = createClient()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
@@ -19,16 +20,10 @@ export default function LoginForm() {
     setLoading(true)
 
     try {
-      // Sign in (Feature #11 - Session management)
-      const { data, error } = await supabase.auth.signInWithPassword({
-        email,
-        password,
-      })
-
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password })
       if (error) throw error
 
       if (data.user) {
-        // Get user profile to check role
         const { data: profile } = await supabase
           .from('profiles')
           .select('role')
@@ -36,18 +31,11 @@ export default function LoginForm() {
           .single()
 
         toast.success('Login successful!')
-        
-        // Redirect based on role
-        if (profile?.role === 'admin') {
-          router.push('/admin/dashboard')
-        } else if (profile?.role === 'doctor') {
-          router.push('/doctor/dashboard')
-        } else {
-          router.push('/patient/dashboard')
-        }
+        if (profile?.role === 'admin') router.push('/admin/dashboard')
+        else if (profile?.role === 'doctor') router.push('/doctor/dashboard')
+        else router.push('/patient/dashboard')
       }
     } catch (error: any) {
-      console.error('Login error:', error)
       toast.error(error.message || 'Login failed')
     } finally {
       setLoading(false)
@@ -55,7 +43,7 @@ export default function LoginForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
       <Input
         label="Email Address"
         type="email"
@@ -65,7 +53,6 @@ export default function LoginForm() {
         icon={<Mail className="w-5 h-5" />}
         required
       />
-
       <Input
         label="Password"
         type="password"
@@ -76,25 +63,23 @@ export default function LoginForm() {
         required
       />
 
-      <div className="flex items-center justify-between">
-        <label className="flex items-center">
-          <input type="checkbox" className="mr-2" />
-          <span className="text-sm text-gray-600">Remember me</span>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '4px 0' }}>
+        <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
+          <input type="checkbox" style={{ width: '16px', height: '16px', accentColor: '#2563eb' }} />
+          <span style={{ fontSize: '14px', color: '#6b7280' }}>Remember me</span>
         </label>
-        <a href="/auth/forgot-password" className="text-sm text-blue-600 hover:underline">
+        <a href="/auth/forgot-password" style={{ fontSize: '14px', fontWeight: 600, color: '#2563eb' }}>
           Forgot Password?
         </a>
       </div>
 
-      <Button type="submit" variant="primary" fullWidth isLoading={loading}>
-        Login
+      <Button type="submit" variant="primary" fullWidth isLoading={loading} size="lg">
+        Login to Account
       </Button>
 
-      <p className="text-center text-sm text-gray-600 mt-4">
+      <p style={{ textAlign: 'center', fontSize: '14px', color: '#6b7280', marginTop: '8px' }}>
         Don't have an account?{' '}
-        <a href="/auth/register" className="text-blue-600 hover:underline">
-          Register here
-        </a>
+        <a href="/auth/register" style={{ color: '#2563eb', fontWeight: 600 }}>Register here</a>
       </p>
     </form>
   )

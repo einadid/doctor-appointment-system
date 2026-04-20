@@ -1,13 +1,14 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import { supabase } from '@/lib/supabase/client'
+import { createClient } from '@/lib/supabase/client'
 import { Button } from '@/components/ui/Button'
 import toast from 'react-hot-toast'
 import { LogOut } from 'lucide-react'
 
 export default function LogoutButton() {
   const router = useRouter()
+  const supabase = createClient()
 
   const handleLogout = async () => {
     try {
@@ -16,6 +17,7 @@ export default function LogoutButton() {
       
       toast.success('Logged out successfully')
       router.push('/auth/login')
+      router.refresh()
     } catch (error: any) {
       toast.error('Logout failed')
     }

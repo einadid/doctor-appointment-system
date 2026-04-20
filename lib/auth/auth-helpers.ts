@@ -1,4 +1,6 @@
-import { supabase } from '@/lib/supabase/client'
+import { createClient } from '@/lib/supabase/client'
+
+const supabase = createClient()
 
 // Check if username is unique (Feature #4 - Real-time username verification)
 export async function checkUsernameAvailability(username: string): Promise<boolean> {
@@ -10,32 +12,12 @@ export async function checkUsernameAvailability(username: string): Promise<boole
       .single()
 
     if (error && error.code === 'PGRST116') {
-      // No rows returned, username is available
       return true
     }
     
     return !data
   } catch (error) {
     console.error('Error checking username:', error)
-    return false
-  }
-}
-
-// Check if email exists
-export async function checkEmailAvailability(email: string): Promise<boolean> {
-  try {
-    const { data, error } = await supabase
-      .from('profiles')
-      .select('id')
-      .eq('email', email)
-      .single()
-
-    if (error && error.code === 'PGRST116') {
-      return true
-    }
-    
-    return !data
-  } catch (error) {
     return false
   }
 }
@@ -59,9 +41,8 @@ export async function checkPhoneAvailability(phone: string): Promise<boolean> {
   }
 }
 
-// Validate phone number format
+// Validate phone number format (Bangladesh)
 export function validatePhoneNumber(phone: string): boolean {
-  // Bangladesh phone number format: 01XXXXXXXXX (11 digits)
   const bdPhoneRegex = /^01[3-9]\d{8}$/
   return bdPhoneRegex.test(phone)
 }

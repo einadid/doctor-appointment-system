@@ -1,3 +1,6 @@
+@use 'sass:color';
+@use 'variables' as *;
+
 @mixin container {
   max-width: 1280px;
   margin: 0 auto;
@@ -7,7 +10,7 @@
 @mixin button {
   padding: 0.75rem 1.5rem;
   border: none;
-  border-radius: 0.5rem;
+  border-radius: $radius-md;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
@@ -20,7 +23,7 @@
 
 @mixin card {
   background: white;
-  border-radius: 0.5rem;
+  border-radius: $radius-md;
   padding: 1.5rem;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
@@ -28,5 +31,18 @@
 @mixin responsive($breakpoint) {
   @media (min-width: $breakpoint) {
     @content;
+  }
+}
+
+// Modern color mixins
+@mixin hover-darken($color, $amount: 10%) {
+  &:hover {
+    background: color.adjust($color, $lightness: -$amount);
+  }
+}
+
+@mixin hover-lighten($color, $amount: 10%) {
+  &:hover {
+    background: color.adjust($color, $lightness: $amount);
   }
 }

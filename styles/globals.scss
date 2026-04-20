@@ -1,5 +1,6 @@
-@import './variables';
-@import './mixins';
+@use 'sass:color';
+@use 'variables' as *;
+@use 'mixins' as *;
 
 * {
   margin: 0;
@@ -26,7 +27,11 @@ body {
     color: white;
     
     &:hover {
-      background: darken($primary-color, 10%);
+      background: color.adjust($primary-color, $lightness: -10%);
+    }
+    
+    &:active {
+      background: color.adjust($primary-color, $lightness: -15%);
     }
   }
   
@@ -35,10 +40,126 @@ body {
     color: white;
     
     &:hover {
-      background: darken($secondary-color, 10%);
+      background: color.adjust($secondary-color, $lightness: -10%);
+    }
+    
+    &:active {
+      background: color.adjust($secondary-color, $lightness: -15%);
+    }
+  }
+  
+  &-danger {
+    background: $danger-color;
+    color: white;
+    
+    &:hover {
+      background: color.adjust($danger-color, $lightness: -10%);
+    }
+  }
+  
+  &-success {
+    background: $success-color;
+    color: white;
+    
+    &:hover {
+      background: color.adjust($success-color, $lightness: -10%);
     }
   }
 }
+
+.card {
+  @include card;
+  
+  &-hover {
+    @include card;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      transform: translateY(-2px);
+    }
+  }
+}
+
+// Form Styles
+.form-group {
+  margin-bottom: $spacing-md;
+}
+
+.form-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: $spacing-sm;
+  color: $text-primary;
+}
+
+.form-input {
+  width: 100%;
+  padding: $spacing-md;
+  border: 2px solid color.adjust($bg-secondary, $lightness: -5%);
+  border-radius: $radius-md;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  
+  &:focus {
+    outline: none;
+    border-color: $primary-color;
+    box-shadow: 0 0 0 3px color.adjust($primary-color, $alpha: -0.9);
+  }
+  
+  &:disabled {
+    background: $bg-secondary;
+    cursor: not-allowed;
+  }
+}
+
+// Utility Classes
+.text-center {
+  text-align: center;
+}
+
+.text-primary {
+  color: $primary-color;
+}
+
+.text-secondary {
+  color: $text-secondary;
+}
+
+.text-danger {
+  color: $danger-color;
+}
+
+.text-success {
+  color: $success-color;
+}
+
+.bg-primary {
+  background: $bg-primary;
+}
+
+.bg-secondary {
+  background: $bg-secondary;
+}
+
+// Spacing utilities
+.mt-1 { margin-top: $spacing-xs; }
+.mt-2 { margin-top: $spacing-sm; }
+.mt-3 { margin-top: $spacing-md; }
+.mt-4 { margin-top: $spacing-lg; }
+.mt-5 { margin-top: $spacing-xl; }
+
+.mb-1 { margin-bottom: $spacing-xs; }
+.mb-2 { margin-bottom: $spacing-sm; }
+.mb-3 { margin-bottom: $spacing-md; }
+.mb-4 { margin-bottom: $spacing-lg; }
+.mb-5 { margin-bottom: $spacing-xl; }
+
+.p-1 { padding: $spacing-xs; }
+.p-2 { padding: $spacing-sm; }
+.p-3 { padding: $spacing-md; }
+.p-4 { padding: $spacing-lg; }
+.p-5 { padding: $spacing-xl; }
 
 // Animations
 @keyframes fadeIn {
@@ -52,6 +173,114 @@ body {
   }
 }
 
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
 .fade-in {
   animation: fadeIn 0.5s ease-in-out;
+}
+
+.slide-in {
+  animation: slideIn 0.5s ease-in-out;
+}
+
+.pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+// Responsive utilities
+.hide-mobile {
+  @include responsive($breakpoint-md) {
+    display: none;
+  }
+}
+
+.hide-desktop {
+  @include responsive($breakpoint-md) {
+    display: block;
+  }
+  display: none;
+}
+
+// Grid System
+.grid {
+  display: grid;
+  gap: $spacing-md;
+  
+  &-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  &-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  &-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  @include responsive($breakpoint-md) {
+    &-md-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    &-md-3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+
+.flex {
+  display: flex;
+  
+  &-center {
+    align-items: center;
+    justify-content: center;
+  }
+  
+  &-between {
+    justify-content: space-between;
+  }
+  
+  &-column {
+    flex-direction: column;
+  }
+}
+
+// Shadow utilities
+.shadow-sm {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.shadow {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.shadow-md {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.shadow-lg {
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+}
+
+.shadow-xl {
+  box-shadow: 0 20px 25px rgba(0, 0, 0, 0.15);
 }
