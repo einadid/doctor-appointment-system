@@ -1,48 +1,180 @@
-@use 'sass:color';
 @use 'variables' as *;
 
+// Container
 @mixin container {
-  max-width: 1280px;
+  max-width: $max-width;
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0 24px;
 }
 
-@mixin button {
-  padding: 0.75rem 1.5rem;
-  border: none;
-  border-radius: $radius-md;
+// Flexbox
+@mixin flex($justify: center, $align: center, $gap: 0) {
+  display: flex;
+  justify-content: $justify;
+  align-items: $align;
+  @if $gap != 0 {
+    gap: $gap;
+  }
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+// Grid
+@mixin grid($cols: 1, $gap: 24px) {
+  display: grid;
+  grid-template-columns: repeat($cols, 1fr);
+  gap: $gap;
+}
+
+// Responsive
+@mixin mobile {
+  @media (max-width: $mobile) { @content; }
+}
+
+@mixin tablet {
+  @media (max-width: $tablet) { @content; }
+}
+
+@mixin laptop {
+  @media (max-width: $laptop) { @content; }
+}
+
+@mixin desktop {
+  @media (min-width: $desktop) { @content; }
+}
+
+// Button Base
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   font-weight: 600;
+  border-radius: $radius-md;
+  border: none;
   cursor: pointer;
-  transition: all 0.3s ease;
-  
+  transition: all 0.2s ease;
+
   &:disabled {
     opacity: 0.5;
     cursor: not-allowed;
   }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
 }
 
-@mixin card {
-  background: white;
+// Input Base
+@mixin input-base {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid $gray-200;
   border-radius: $radius-md;
-  padding: 1.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-}
+  font-size: 15px;
+  font-weight: 500;
+  color: $gray-800;
+  background: $white;
+  transition: all 0.2s ease;
 
-@mixin responsive($breakpoint) {
-  @media (min-width: $breakpoint) {
-    @content;
+  &::placeholder {
+    color: $gray-400;
+    font-weight: 400;
+  }
+
+  &:focus {
+    border-color: $primary;
+    box-shadow: 0 0 0 4px rgba($primary, 0.12);
+  }
+
+  &:disabled {
+    background: $gray-100;
+    cursor: not-allowed;
   }
 }
 
-// Modern color mixins
-@mixin hover-darken($color, $amount: 10%) {
+// Card
+@mixin card {
+  background: $white;
+  border-radius: $radius-xl;
+  box-shadow: $shadow-sm;
+  border: 1px solid $gray-100;
+  transition: all 0.3s ease;
+}
+
+@mixin card-hover {
+  @include card;
   &:hover {
-    background: color.adjust($color, $lightness: -$amount);
+    box-shadow: $shadow-lg;
+    transform: translateY(-4px);
   }
 }
 
-@mixin hover-lighten($color, $amount: 10%) {
-  &:hover {
-    background: color.adjust($color, $lightness: $amount);
+// Gradient Text
+@mixin gradient-text($from, $to) {
+  background: linear-gradient(135deg, $from, $to);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+// Badge
+@mixin badge($bg, $color) {
+  display: inline-block;
+  padding: 6px 18px;
+  background-color: $bg;
+  color: $color;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: $radius-full;
+}
+
+// Section
+@mixin section-padding {
+  padding: 80px 0;
+
+  @include tablet {
+    padding: 60px 0;
+  }
+
+  @include mobile {
+    padding: 40px 0;
+  }
+}
+
+// Section Header
+@mixin section-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 64px;
+
+  @include tablet {
+    margin-bottom: 40px;
+  }
+
+  h2 {
+    font-size: 36px;
+    font-weight: 800;
+    color: $gray-900;
+    margin-bottom: 16px;
+
+    @include tablet {
+      font-size: 28px;
+    }
+  }
+
+  p {
+    font-size: 16px;
+    color: $gray-500;
+    line-height: 1.6;
   }
 }

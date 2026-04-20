@@ -1,26 +1,33 @@
 import './globals.css'
-import '../styles/globals.scss'
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
 import { Toaster } from 'react-hot-toast'
 
-const inter = Inter({ subsets: ['latin'] })
-
 export const metadata: Metadata = {
-  title: 'Doctor Appointment Booking System',
+  title: 'MediBook - Doctor Appointment Booking System',
   description: 'Book appointments with qualified doctors online',
 }
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode
-}>) {
+}) {
   return (
     <html lang="en">
-      <body className={inter.className}>
+      <body>
         {children}
-        <Toaster position="top-right" />
+        <Toaster
+          position="top-right"
+          toastOptions={{
+            duration: 4000,
+            style: {
+              padding: '16px',
+              borderRadius: '12px',
+              fontSize: '14px',
+              fontWeight: 500,
+            },
+          }}
+        />
       </body>
     </html>
   )

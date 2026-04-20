@@ -1,0 +1,104 @@
+@use '../../styles/variables' as *;
+
+.field {
+  width: 100%;
+}
+
+.label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: $gray-700;
+  margin-bottom: 8px;
+}
+
+.inputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.icon {
+  position: absolute;
+  left: 14px;
+  color: $gray-400;
+  display: flex;
+  align-items: center;
+  z-index: 1;
+}
+
+.rightIcon {
+  position: absolute;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  z-index: 1;
+}
+
+.input {
+  width: 100%;
+  padding: 14px 16px;
+  padding-left: 48px;
+  border: 2px solid $gray-200;
+  border-radius: $radius-md;
+  font-size: 15px;
+  font-weight: 500;
+  color: $gray-800;
+  background: $white;
+  transition: all 0.2s ease;
+
+  &::placeholder {
+    color: $gray-400;
+    font-weight: 400;
+  }
+
+  &:focus {
+    border-color: $primary;
+    box-shadow: 0 0 0 4px rgba($primary, 0.12);
+  }
+}
+
+// When rightIcon exists
+.inputWrapper .input {
+  padding-right: 48px;
+}
+
+// Error state
+.error .input {
+  border-color: #f87171;
+  background: $danger-bg;
+
+  &:focus {
+    border-color: $danger;
+    box-shadow: 0 0 0 4px rgba($danger, 0.12);
+  }
+}
+
+// Success state
+.success .input {
+  border-color: #4ade80;
+  background: $success-bg;
+
+  &:focus {
+    border-color: $success;
+    box-shadow: 0 0 0 4px rgba($success, 0.12);
+  }
+}
+
+.errorMsg,
+.successMsg {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.errorMsg {
+  color: $danger;
+}
+
+.successMsg {
+  color: $success;
+}

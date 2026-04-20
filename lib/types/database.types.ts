@@ -61,14 +61,6 @@ export interface Comment {
   user_reaction?: boolean | null
 }
 
-export interface Like {
-  id: string
-  user_id: string
-  comment_id: string
-  is_like: boolean
-  created_at: string
-}
-
 export interface Rating {
   id: string
   user_id: string

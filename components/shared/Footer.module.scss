@@ -1,0 +1,94 @@
+@use '../../styles/variables' as *;
+
+.footer {
+  background: #0f172a;
+  color: #94a3b8;
+}
+
+.container {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: 64px 24px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+
+  @media (max-width: $laptop) { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: $mobile) { grid-template-columns: 1fr; }
+
+  h4 {
+    color: white;
+    font-weight: 700;
+    margin-bottom: 20px;
+    font-size: 15px;
+  }
+}
+
+.brand {
+  p {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 16px;
+    max-width: 300px;
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+
+  span {
+    font-size: 20px;
+    font-weight: 800;
+    color: white;
+
+    span { color: #60a5fa; }
+  }
+}
+
+.logoIcon {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, $primary, $primary-dark);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.link {
+  display: block;
+  font-size: 14px;
+  color: #94a3b8;
+  text-decoration: none;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: color 0.2s;
+
+  &:hover { color: #60a5fa; }
+}
+
+.contactItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+.bottom {
+  border-top: 1px solid #1e293b;
+  padding: 20px 24px;
+  text-align: center;
+
+  p {
+    font-size: 13px;
+    color: #64748b;
+  }
+}

@@ -1,0 +1,49 @@
+@use '../../styles/variables' as *;
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  color: $gray-600;
+
+  input[type='checkbox'] {
+    width: 16px;
+    height: 16px;
+    accent-color: $primary;
+    cursor: pointer;
+  }
+}
+
+.forgot {
+  font-size: 14px;
+  font-weight: 600;
+  color: $primary;
+
+  &:hover { text-decoration: underline; }
+}
+
+.footer {
+  text-align: center;
+  font-size: 14px;
+  color: $gray-500;
+
+  a {
+    color: $primary;
+    font-weight: 600;
+    &:hover { text-decoration: underline; }
+  }
+}

@@ -2,7 +2,6 @@ import { createClient } from '@/lib/supabase/client'
 
 const supabase = createClient()
 
-// Check if username is unique (Feature #4 - Real-time username verification)
 export async function checkUsernameAvailability(username: string): Promise<boolean> {
   try {
     const { data, error } = await supabase
@@ -11,18 +10,13 @@ export async function checkUsernameAvailability(username: string): Promise<boole
       .eq('full_name', username)
       .single()
 
-    if (error && error.code === 'PGRST116') {
-      return true
-    }
-    
+    if (error && error.code === 'PGRST116') return true
     return !data
-  } catch (error) {
-    console.error('Error checking username:', error)
+  } catch {
     return false
   }
 }
 
-// Check if phone number exists (Feature #5)
 export async function checkPhoneAvailability(phone: string): Promise<boolean> {
   try {
     const { data, error } = await supabase
@@ -31,24 +25,17 @@ export async function checkPhoneAvailability(phone: string): Promise<boolean> {
       .eq('phone_number', phone)
       .single()
 
-    if (error && error.code === 'PGRST116') {
-      return true
-    }
-    
+    if (error && error.code === 'PGRST116') return true
     return !data
-  } catch (error) {
+  } catch {
     return false
   }
 }
 
-// Validate phone number format (Bangladesh)
 export function validatePhoneNumber(phone: string): boolean {
-  const bdPhoneRegex = /^01[3-9]\d{8}$/
-  return bdPhoneRegex.test(phone)
+  return /^01[3-9]\d{8}$/.test(phone)
 }
 
-// Validate email format
 export function validateEmail(email: string): boolean {
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-  return emailRegex.test(email)
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
 }

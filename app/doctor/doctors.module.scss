@@ -1,0 +1,28 @@
+@use '../../styles/variables' as *;
+
+.main {
+  min-height: 100vh;
+  background: $gray-50;
+}
+
+.hero {
+  background: linear-gradient(135deg, $primary, $secondary);
+  padding: 60px 24px;
+  text-align: center;
+  color: white;
+
+  h1 {
+    font-size: 40px;
+    font-weight: 800;
+    margin-bottom: 12px;
+
+    span { color: #bfdbfe; }
+
+    @media (max-width: $tablet) { font-size: 28px; }
+  }
+
+  p {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.8);
+  }
+}

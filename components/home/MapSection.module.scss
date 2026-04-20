@@ -1,0 +1,85 @@
+@use '../../styles/variables' as *;
+
+.section { padding: 80px 0; background: $white; }
+
+.container { max-width: $max-width; margin: 0 auto; padding: 0 24px; }
+
+.header {
+  text-align: center;
+  margin-bottom: 48px;
+
+  h2 {
+    font-size: 36px; font-weight: 800; color: $gray-900;
+    span { color: #0d9488; }
+    @media (max-width: $tablet) { font-size: 28px; }
+  }
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 18px;
+  background: #ccfbf1;
+  color: #0f766e;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: $radius-full;
+  margin-bottom: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 32px;
+
+  @media (max-width: $tablet) { grid-template-columns: 1fr; }
+}
+
+.info {
+  background: linear-gradient(135deg, #eff6ff, #e0e7ff);
+  border-radius: $radius-xl;
+  padding: 32px;
+
+  h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: $gray-800;
+    margin-bottom: 24px;
+  }
+}
+
+.infoItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 20px;
+
+  strong {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: $gray-800;
+  }
+
+  p {
+    font-size: 13px;
+    color: $gray-500;
+    margin-top: 2px;
+  }
+}
+
+.infoIcon {
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-md;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.map {
+  border-radius: $radius-xl;
+  overflow: hidden;
+  box-shadow: $shadow-lg;
+  min-height: 400px;
+}

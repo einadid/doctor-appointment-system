@@ -7,5 +7,4 @@ export function createClient() {
   )
 }
 
-// For direct usage in client components
 export const supabase = createClient()

@@ -1,0 +1,74 @@
+@use '../../styles/variables' as *;
+
+.wrapper {
+  padding: 40px 0 80px;
+  background: $gray-50;
+}
+
+.container {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px;
+  gap: 16px;
+
+  p { color: $gray-400; font-size: 16px; }
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+.resultInfo {
+  margin-bottom: 24px;
+
+  p {
+    font-size: 14px;
+    color: $gray-500;
+
+    strong { color: $gray-800; }
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-bottom: 40px;
+
+  @media (max-width: $laptop) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (max-width: $mobile) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.empty {
+  text-align: center;
+  padding: 80px;
+  background: $white;
+  border-radius: $radius-xl;
+
+  h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: $gray-800;
+    margin: 16px 0 8px;
+  }
+
+  p { color: $gray-500; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

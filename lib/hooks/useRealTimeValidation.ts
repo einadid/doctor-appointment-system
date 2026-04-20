@@ -3,46 +3,36 @@
 import { useState, useEffect } from 'react'
 import { checkUsernameAvailability, checkPhoneAvailability } from '@/lib/auth/auth-helpers'
 
-export function useUsernameValidation(username: string, debounceMs: number = 500) {
+export function useUsernameValidation(username: string, debounceMs = 500) {
   const [isAvailable, setIsAvailable] = useState<boolean | null>(null)
   const [isChecking, setIsChecking] = useState(false)
 
   useEffect(() => {
-    if (!username || username.length < 3) {
-      setIsAvailable(null)
-      return
-    }
-
+    if (!username || username.length < 3) { setIsAvailable(null); return }
     setIsChecking(true)
     const timer = setTimeout(async () => {
       const available = await checkUsernameAvailability(username)
       setIsAvailable(available)
       setIsChecking(false)
     }, debounceMs)
-
     return () => clearTimeout(timer)
   }, [username, debounceMs])
 
   return { isAvailable, isChecking }
 }
 
-export function usePhoneValidation(phone: string, debounceMs: number = 500) {
+export function usePhoneValidation(phone: string, debounceMs = 500) {
   const [isAvailable, setIsAvailable] = useState<boolean | null>(null)
   const [isChecking, setIsChecking] = useState(false)
 
   useEffect(() => {
-    if (!phone || phone.length < 11) {
-      setIsAvailable(null)
-      return
-    }
-
+    if (!phone || phone.length < 11) { setIsAvailable(null); return }
     setIsChecking(true)
     const timer = setTimeout(async () => {
       const available = await checkPhoneAvailability(phone)
       setIsAvailable(available)
       setIsChecking(false)
     }, debounceMs)
-
     return () => clearTimeout(timer)
   }, [phone, debounceMs])
 
